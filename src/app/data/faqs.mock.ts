@@ -3,7 +3,7 @@ import { FaqItem } from '../models/faq.model';
 export const FAQS: FaqItem[] = [
   {
     question: '¿Con cuánta anticipación debo hacer mi pedido?',
-    answer: 'Trabajamos por encargo. Recomendamos mínimo 24 horas de anticipación para asegurar disponibilidad.'
+    answer: 'Pedidos bajo encargo con anticipación. Entregas a partir del segundo día.'
   },
   {
     question: '¿Hacen domicilios en Chía y Cajicá?',

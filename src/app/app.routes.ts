@@ -16,10 +16,16 @@ export const routes: Routes = [
       seo: {
         title: 'Delicias Bakery | Postres y Pastelería en Chía-Cajicá',
         description:
-          'Postres, tortas, cajas y catering en Chía-Cajicá. Pedidos por encargo con 24 horas de anticipación por WhatsApp.'
+          'Postres, tortas, cajas y catering en Chía-Cajicá. Pedidos por encargo con entregas a partir del segundo día.'
       }
     },
     loadComponent: () => import('./pages/home/home.page')
+  },
+  {
+    path: 'navidad',
+    resolve: { seo: seoResolver },
+    data: { seo: { title: 'Catálogo de Navidad 2026 | Delicias Bakery', description: 'Regalos y postres de Navidad por encargo en Chía y Cajicá.' } },
+    loadComponent: () => import('./pages/christmas/christmas.page')
   },
   {
     path: 'productos',
@@ -94,7 +100,7 @@ export const routes: Routes = [
       seo: {
         title: 'Contacto y Pedidos por WhatsApp | Delicias Bakery',
         description:
-          'Cotiza tu pedido por WhatsApp desde nuestro formulario. Atención en Chía-Cajicá con 24h de anticipación.'
+          'Cotiza tu pedido por WhatsApp. Atención en Chía-Cajicá con entregas a partir del segundo día.'
       }
     },
     loadComponent: () => import('./pages/contact/contact.page')

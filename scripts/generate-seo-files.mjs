@@ -5,6 +5,7 @@ const today = new Date().toISOString().split('T')[0];
 
 const routes = [
   '/inicio',
+  '/navidad',
   '/productos',
   '/celebraciones',
   '/galeria',

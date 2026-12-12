@@ -10,7 +10,7 @@ export const siteConfig = {
   whatsappDisplay: '+57 312 285 9640',
   instagramUrl: 'https://www.instagram.com/deliciasbakery.chia/',
   tiktokUrl: 'https://www.tiktok.com/@deliciasbakery.chia',
-  baseOrderNotice: 'Pedidos 100% por encargo. Agenda con mínimo 24 horas de anticipación.',
+  baseOrderNotice: 'Pedidos bajo encargo con anticipación. Entregas a partir del segundo día.',
   orderSteps: ['Elige tu producto o inspiración', 'Escríbenos por WhatsApp', 'Confirmas fecha, dirección y pago'],
   businessHours: [
     'Lunes a viernes: 8:00 a.m. - 6:00 p.m.',
@@ -21,6 +21,7 @@ export const siteConfig = {
 
 export const navigationLinks = [
   { label: 'Inicio', path: '/inicio' },
+  { label: 'Navidad', path: '/navidad' },
   { label: 'Productos', path: '/productos' },
   { label: 'Celebraciones', path: '/celebraciones' },
   { label: 'Reseñas', path: '/resenas' },

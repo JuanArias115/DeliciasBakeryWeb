@@ -17,7 +17,7 @@
 
     <nav [class.open]="menuOpen()" aria-label="Navegación principal">
       @for (item of links; track item.path) {
-        <a routerLinkActive="is-active" [routerLink]="item.path" (click)="closeMenu()">{{ item.label }}</a>
+        <a routerLinkActive="is-active" [routerLink]="item.path" [class.nav-christmas]="item.path === '/navidad'" (click)="closeMenu()">{{ item.label }}</a>
       }
       <ui-button class="nav-wa-cta" iconLeft="whatsapp" variant="primary" size="sm" [href]="whatsappUrl" target="_blank">
         Pedir por WhatsApp

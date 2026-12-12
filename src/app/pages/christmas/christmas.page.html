@@ -1,0 +1,28 @@
+<section class="container section-space christmas-page">
+  <div class="christmas-hero">
+    <div>
+      <p class="eyebrow">Hecho para compartir · Navidad 2026</p>
+      <h1>Catálogo de Navidad 2026</h1>
+      <p>Detalles para regalar, compartir y crear recuerdos alrededor de la mesa.</p>
+      <a class="general-link" [href]="whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+    </div>
+    <img src="/assets/navidad/ambiente-mesa-navidad.jpg" alt="Mesa preparada para celebrar la Navidad" />
+  </div>
+  <p class="notice"><strong>Todos nuestros productos se realizan bajo pedido y con anticipación.</strong> Agenda tu entrega a partir del segundo día.</p>
+  <div class="grid">
+    @for (product of products; track product.slug) {
+      <ui-card>
+        <a [routerLink]="['/productos', product.slug]" [attr.aria-label]="'Ver ' + product.name">
+          <ui-product-image variant="card" [src]="product.images[0]" [alt]="'Foto de ' + product.name" [width]="600" [height]="450" />
+        </a>
+        <div class="content">
+          <h2>{{ product.name }}</h2>
+          <p>{{ product.description }}</p>
+          <p class="price">@if (product.quoteOnly) { Cotiza } @else { {{ getMinPrice(product) | currency: 'COP' : 'symbol' : '1.0-0' }} }</p>
+          <a class="product-link" [routerLink]="['/productos', product.slug]">Ver detalle <span aria-hidden="true">→</span></a>
+          <a class="product-link order-link" [href]="orderLink(product)" target="_blank" rel="noopener noreferrer">{{ product.quoteOnly ? 'Cotiza por WhatsApp' : 'Pedir por WhatsApp' }}</a>
+        </div>
+      </ui-card>
+    }
+  </div>
+</section>

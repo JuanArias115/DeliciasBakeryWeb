@@ -64,12 +64,12 @@ export function createProductSchema(product: Product, canonicalUrl: string): Rec
       '@type': 'Brand',
       name: siteConfig.brandName
     },
-    offers: {
+    ...(product.quoteOnly ? {} : { offers: {
       '@type': 'Offer',
       priceCurrency: 'COP',
       price,
       availability: 'https://schema.org/InStock',
       url: canonicalUrl
-    }
+    } })
   };
 }

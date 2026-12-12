@@ -171,3 +171,4 @@ h3 {
     padding-top: 2rem;
   }
 }
+.order-notice { background: #1f6b45; color: white; padding: 14px 20px; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; }

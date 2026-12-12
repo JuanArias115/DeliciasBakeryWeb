@@ -88,4 +88,6 @@ export interface Product {
   images: string[];
   tags: string[];
   featured?: boolean;
+  christmas?: boolean;
+  quoteOnly?: boolean;
 }

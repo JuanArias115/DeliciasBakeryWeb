@@ -2,7 +2,7 @@
   <label [for]="id">{{ label }}</label>
 
   @if (!multiline) {
-    <input [id]="id" [type]="type" [placeholder]="placeholder" [formControl]="control" />
+    <input [id]="id" [type]="type" [attr.min]="min || null" [placeholder]="placeholder" [formControl]="control" />
   } @else {
     <textarea [id]="id" [rows]="rows" [placeholder]="placeholder" [formControl]="control"></textarea>
   }

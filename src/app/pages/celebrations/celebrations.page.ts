@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { WhatsAppService } from '../../core/services/whatsapp.service';
 import { CLOUDINARY_WIDTHS, cldSized } from '../../lib/cloudinary';
@@ -18,7 +19,7 @@ interface CelebrationSection {
 
 @Component({
   selector: 'app-celebrations-page',
-  imports: [CardComponent, IconComponent, SectionTitleComponent],
+  imports: [CardComponent, IconComponent, SectionTitleComponent, RouterLink],
   templateUrl: './celebrations.page.html',
   styleUrl: './celebrations.page.css'
 })

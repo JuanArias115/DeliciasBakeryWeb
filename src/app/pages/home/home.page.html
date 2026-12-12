@@ -1,3 +1,4 @@
+<div class="order-notice"><strong>Todos nuestros productos se realizan bajo pedido y con anticipación</strong><span>Agenda tu entrega a partir del segundo día</span></div>
 @if (seasonalProduct; as product) {
   <app-seasonal-feature [product]="product" />
 }
@@ -20,7 +21,7 @@
       </ui-button>
       <ui-button variant="secondary" iconLeft="cart" routerLink="/productos">Ver catálogo</ui-button>
     </div>
-    <small>Pedidos por encargo, mínimo 24 horas de anticipación.</small>
+    <small>Pedidos bajo encargo con anticipación. Entregas a partir del segundo día.</small>
   </div>
 
   <div class="hero-aside">
@@ -103,7 +104,7 @@
     </ui-card>
     <ui-card [hoverable]="false">
       <h3>Agenda y entregas</h3>
-      <p>Solicita con mínimo 24 horas de anticipación.</p>
+      <p>Pedidos bajo encargo con anticipación. Entregas a partir del segundo día.</p>
       <p>Atendemos Chía y Cajicá con entregas locales bajo encargo.</p>
     </ui-card>
   </div>

@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 import { getDefaultSize, getMinPrice, getSelectedSize } from '../../core/helpers/product-pricing.helper';
+import { deliveryDateValidator, earliestDeliveryDate } from '../../core/helpers/delivery-date.helper';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { createProductSchema } from '../../core/services/schema.factory';
 import { SeoService } from '../../core/services/seo.service';
@@ -57,7 +58,8 @@ export default class ProductDetailPage implements OnInit, OnDestroy {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^[0-9]{1,3}$/)]
   });
-  readonly date = new FormControl('', { nonNullable: true, validators: [Validators.required] });
+  readonly date = new FormControl('', { nonNullable: true, validators: [Validators.required, deliveryDateValidator] });
+  get minDeliveryDate(): string { return earliestDeliveryDate(); }
   readonly address = new FormControl('', { nonNullable: true, validators: [Validators.required] });
   readonly note = new FormControl('', { nonNullable: true });
   readonly sizeId = new FormControl('', { nonNullable: true });
@@ -101,7 +103,7 @@ export default class ProductDetailPage implements OnInit, OnDestroy {
 
     this.seo.apply({
       title: `${this.product.name} | Delicias Bakery`,
-      description: `${this.product.description} Disponible en Chía y Cajicá. Pedidos por encargo con 24h de anticipación.`,
+      description: `${this.product.description} Disponible en Chía y Cajicá. Entregas a partir del segundo día.`,
       path,
       type: 'product',
       image: this.productImageDetail(this.product.images[0])
@@ -128,6 +130,10 @@ export default class ProductDetailPage implements OnInit, OnDestroy {
   get orderLink(): string {
     if (!this.product) {
       return this.whatsapp.createLink('Hola Delicias Bakery, quiero cotizar un pedido.');
+    }
+
+    if (this.product.quoteOnly) {
+      return this.whatsapp.createLink(`Hola Delicias Bakery, quiero cotizar la Ancheta azul (mini torta decorada, vino y polvorones). ¿Qué opciones de vino tienen?\n${this.selectedCustomizationLines.join('\n')}\nFecha de entrega: ${this.date.value || '__'}\nDirección: ${this.address.value || '__'}\nGracias`);
     }
 
     const selectedSize = getSelectedSize(this.product, this.sizeId.value);
@@ -371,7 +377,7 @@ export default class ProductDetailPage implements OnInit, OnDestroy {
 
   get canOrder(): boolean {
     const mixValid = !this.product?.mixOptions?.length || this.currentMixCount === this.mixTotalRequired;
-    return mixValid && !this.hasMissingRequiredSelections;
+    return mixValid && !this.hasMissingRequiredSelections && !!this.date.value && !deliveryDateValidator(this.date);
   }
 
   initializeMixCounts(): void {

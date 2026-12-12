@@ -244,7 +244,7 @@ export const PRODUCTS: Product[] = [
     occasion: ['cumpleanos', 'fechas-especiales'],
     description:
       'El sabor del otoño hecho torta. Nuestro Pumpkin Spice Cake combina el delicioso sabor de la temporada con puré de calabaza y especias.',
-    details: ['Producto de temporada.', 'Pedidos por encargo, mínimo 24 horas de anticipación.'],
+    details: ['Pedidos bajo encargo con anticipación. Entregas a partir del segundo día.'],
     priceLabelMode: 'fixed',
     priceFrom: 59000,
     sizes: [{ id: '6-8-porciones', label: '6–8 porciones', serves: '6–8 porciones', price: 59000 }],
@@ -253,8 +253,7 @@ export const PRODUCTS: Product[] = [
     detailImageFrame: 'portrait',
     detailImageFit: 'contain',
     cardImagePosition: 'center 75%',
-    tags: ['De temporada', 'Calabaza y especias'],
-    featured: true
+    tags: ['Calabaza y especias']
   },
   {
     name: 'Tortas personalizadas y mini cakes',
@@ -582,13 +581,14 @@ export const PRODUCTS: Product[] = [
     tags: ['Detalle', 'Dulce de leche']
   },
   {
-    name: 'Trufas',
+    name: 'Trufas navideñas',
     slug: 'trufas',
     category: 'postres-detalles',
     occasion: ['amor-amistad', 'aniversarios', 'cumpleanos', 'fechas-especiales'],
     description:
       'Bolitas cremosas de Oreo cubiertas con chocolate, perfectas para sorprender, regalar o acompañar cualquier celebración.',
-    details: ['Elige cobertura y topping en los desplegables antes de pedir.'],
+    details: ['Caja x12 trufas de Oreo.', 'Topping: chispas de Navidad.'],
+    christmas: true,
     autoRotateImages: true,
     detailImageFrame: 'portrait',
     detailImageFit: 'contain',
@@ -597,9 +597,9 @@ export const PRODUCTS: Product[] = [
     defaultSizeId: 'x12',
     coatingOptions: [...TRUFFLE_COATINGS],
     defaultCoatingId: 'blanco',
-    toppingOptions: [...TRUFFLE_TOPPINGS],
-    defaultToppingId: 'corazon',
-    images: [PRODUCT_IMAGES.trufas01, PRODUCT_IMAGES.trufas02, PRODUCT_IMAGES.trufas03],
+    toppingOptions: [{ id: 'navidad', label: 'Chispas de Navidad' }],
+    defaultToppingId: 'navidad',
+    images: ['/assets/navidad/trufas-oreo-3.jpg', '/assets/navidad/trufas-oreo-1.jpg', '/assets/navidad/trufas-oreo-2.jpg'],
     tags: ['Oreo', 'Detalle']
   },
   {
@@ -617,7 +617,8 @@ export const PRODUCTS: Product[] = [
       'Incluye tomates cherry.'
     ],
     priceFrom: 89000,
-    images: [PRODUCT_IMAGES.tablaQuesos01, PRODUCT_IMAGES.tablaQuesos02],
+    christmas: true,
+    images: ['/assets/navidad/tabla-de-quesos.jpg'],
     tags: ['Para compartir', 'Regalo especial']
   },
   {
@@ -635,3 +636,18 @@ export const PRODUCTS: Product[] = [
     featured: true
   }
 ];
+
+const christmasImage = (name: string): string => `/assets/navidad/${name}.jpg`;
+const holiday = ['fechas-especiales'];
+PRODUCTS.push(
+  { name: 'Brownie navideño', slug: 'brownie-navideno', category: 'brownies', occasion: holiday, christmas: true, description: 'Aprox. 36 mini bites de brownie con letras de Feliz Navidad.', details: ['Aproximadamente 36 mini bites.', 'Letras de Feliz Navidad.'], priceFrom: 51000, priceLabelMode: 'fixed', images: [christmasImage('brownie-navideno')], tags: ['Navidad'] },
+  { name: 'Chocobombas', slug: 'chocobombas', category: 'postres-detalles', occasion: holiday, christmas: true, description: 'Caja x 4 unidades. Sabor a elegir: Milo, chocolate o café.', details: ['Caja de 4 unidades.'], priceFrom: 26000, priceLabelMode: 'fixed', flavorOptions: [{ id: 'milo', label: 'Milo' }, { id: 'chocolate', label: 'Chocolate' }, { id: 'cafe', label: 'Café' }], images: [christmasImage('chocobombas-1'), christmasImage('chocobombas-2')], autoRotateImages: true, tags: ['Navidad'] },
+  { name: 'Kit de galletas', slug: 'kit-de-galletas', category: 'postres-detalles', occasion: holiday, christmas: true, description: '6 galletas grandes o 10 pequeñas para decorar, con glaseados y chispas.', details: ['Incluye glaseados y chispas.'], priceFrom: 30000, priceLabelMode: 'fixed', sizes: [{ id: 'grandes', label: '6 galletas grandes', price: 30000 }, { id: 'pequenas', label: '10 galletas pequeñas', price: 30000 }], images: [christmasImage('kit-de-galletas')], tags: ['Navidad'] },
+  { name: 'Casita de jengibre', slug: 'casita-de-jengibre', category: 'postres-detalles', occasion: holiday, christmas: true, description: 'Kit para armar una casita y un muñeco de galleta.', details: ['Incluye base, glaseados, chispas, masmelos, dulces e instrucciones.'], priceFrom: 50000, priceLabelMode: 'fixed', images: [christmasImage('casita-jengibre-2'), christmasImage('casita-jengibre-1')], autoRotateImages: true, tags: ['Navidad'] },
+  { name: 'Mini ancheta', slug: 'mini-ancheta', category: 'fechas-especiales', occasion: holiday, christmas: true, description: 'Galletas polvorones, galletas decoradas, bastones de azúcar, vino pequeño y alfajores.', details: ['Incluye polvorones, galletas decoradas, bastones de azúcar, vino pequeño y alfajores.'], priceFrom: 69000, priceLabelMode: 'fixed', images: [christmasImage('mini-ancheta')], tags: ['Navidad'] },
+  { name: 'Ancheta azul', slug: 'ancheta-azul', category: 'fechas-especiales', occasion: holiday, christmas: true, quoteOnly: true, description: 'Mini torta decorada, botella de vino y polvorones o galletas.', details: ['El vino elegido determina el valor.', 'Decoración de la mini torta en azul o rojo y verde.'], customOptionGroups: [{ id: 'decoracion', label: 'Decoración de la mini torta', selection: 'single', required: true, options: [{ id: 'azul', label: 'Azul' }, { id: 'roja-verde', label: 'Roja y verde' }] }], images: [christmasImage('ancheta-azul-1'), christmasImage('ancheta-azul-2')], autoRotateImages: true, tags: ['Navidad'] },
+  { name: 'Ancheta con vino', slug: 'ancheta-con-vino', category: 'fechas-especiales', occasion: holiday, christmas: true, description: 'Vino, torta, chocobomba, mini galletas x 12 y alfajores, en caja de madera.', details: ['Incluye vino, torta, chocobomba, mini galletas x12 y alfajores en caja de madera.'], priceFrom: 160000, priceLabelMode: 'fixed', customOptionGroups: [{ id: 'sabor-torta', label: 'Sabor de la torta', selection: 'single', required: true, options: [{ id: 'zanahoria', label: 'Zanahoria' }, { id: 'amapola', label: 'Amapola' }, { id: 'mantecada', label: 'Mantecada' }] }], images: [christmasImage('ancheta-con-vino-1'), christmasImage('ancheta-con-vino-2')], autoRotateImages: true, tags: ['Navidad'] }
+);
+
+const christmasOrder = ['brownie-navideno', 'trufas', 'chocobombas', 'kit-de-galletas', 'casita-de-jengibre', 'tabla-de-quesos', 'mini-ancheta', 'ancheta-azul', 'ancheta-con-vino'];
+export const CHRISTMAS_PRODUCTS = christmasOrder.map((slug) => PRODUCTS.find((product) => product.slug === slug)!);

@@ -15,6 +15,7 @@
           <h2>{{ section.title }}</h2>
           <p>{{ section.description }}</p>
           <a class="celebration-cta" [href]="linkFor(section)" target="_blank" rel="noopener noreferrer">{{ section.ctaLabel }}</a>
+          @if (section.id === 'navidad') { <a class="celebration-cta" routerLink="/navidad">Ver catálogo con precios</a> }
         </ui-card>
 
         <div class="celebration-media">
@@ -49,7 +50,7 @@
 
   <ui-card [hoverable]="false" class="cta-card">
     <h2>Agenda tu fecha con anticipación</h2>
-    <p>Pedidos por encargo, mínimo 24 horas de anticipación. En temporada alta conviene reservar antes.</p>
+    <p>Pedidos bajo encargo con anticipación. Entregas a partir del segundo día.</p>
     <a class="celebration-cta" [href]="linkFor(sections[0])" target="_blank" rel="noopener noreferrer">Contáctanos</a>
   </ui-card>
 </section>

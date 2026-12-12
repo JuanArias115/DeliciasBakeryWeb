@@ -40,7 +40,7 @@ export default class ProductsPage implements OnInit, OnDestroy {
   readonly skeletonItems = Array.from({ length: 8 }, (_, index) => index);
 
   readonly query = signal('');
-  readonly selectedCategory = signal<'all' | ProductCategory>('all');
+  readonly selectedCategory = signal<'all' | 'navidad' | ProductCategory>('all');
   readonly selectedOccasion = signal<'all' | ProductOccasion>('all');
   readonly loading = signal(true);
   readonly getMinPrice = getMinPrice;
@@ -52,7 +52,7 @@ export default class ProductsPage implements OnInit, OnDestroy {
     const occasion = this.selectedOccasion();
 
     return this.products.filter((product) => {
-      const categoryMatch = category === 'all' || product.category === category;
+      const categoryMatch = category === 'all' || (category === 'navidad' ? product.christmas : product.category === category);
       const occasionMatch = occasion === 'all' || product.occasion.includes(occasion);
       const textMatch =
         !query ||
@@ -83,7 +83,7 @@ export default class ProductsPage implements OnInit, OnDestroy {
   }
 
   setCategory(value: string): void {
-    this.selectedCategory.set(value as 'all' | ProductCategory);
+    this.selectedCategory.set(value as 'all' | 'navidad' | ProductCategory);
   }
 
   setOccasion(value: string): void {

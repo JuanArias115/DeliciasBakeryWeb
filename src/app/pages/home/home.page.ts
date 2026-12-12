@@ -7,7 +7,7 @@ import { getMinPrice } from '../../core/helpers/product-pricing.helper';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { WhatsAppService } from '../../core/services/whatsapp.service';
 import { FAQS } from '../../data/faqs.mock';
-import { PRODUCT_CATEGORY_LABELS, PRODUCTS } from '../../data/products.mock';
+import { CHRISTMAS_PRODUCTS, PRODUCT_CATEGORY_LABELS, PRODUCTS } from '../../data/products.mock';
 import { REVIEWS } from '../../data/reviews.mock';
 import { CLOUDINARY_WIDTHS, cldSized } from '../../lib/cloudinary';
 import { AccordionComponent } from '../../shared/ui/accordion/accordion.component';
@@ -38,8 +38,8 @@ import { SeasonalFeatureComponent } from '../../shared/seasonal-feature/seasonal
   styleUrl: './home.page.css'
 })
 export default class HomePage {
-  readonly seasonalProduct = PRODUCTS.find((product) => product.slug === 'pumpkin-spice-cake');
-  readonly featuredProducts = PRODUCTS.filter((product) => product.featured).slice(0, 6);
+  readonly seasonalProduct = CHRISTMAS_PRODUCTS[0];
+  readonly featuredProducts = [...CHRISTMAS_PRODUCTS.filter((product) => ['brownie-navideno', 'casita-de-jengibre', 'ancheta-con-vino'].includes(product.slug)), ...PRODUCTS.filter((product) => product.featured)].slice(0, 6);
   readonly steps = siteConfig.orderSteps;
   readonly reviews = REVIEWS;
   readonly faqs = FAQS;
