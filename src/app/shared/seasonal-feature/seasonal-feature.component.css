@@ -4,8 +4,8 @@
 
 .seasonal-banner {
   align-items: center;
-  background: linear-gradient(115deg, #efddeb, #dfc3e0 55%, #c7a3cc);
-  border: 1px solid #e2c9df;
+  background: linear-gradient(115deg, #fff8f6, #f8e9e9 55%, #f1e4dc);
+  border: 1px solid #efdde2;
   border-radius: var(--radius-lg);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
@@ -16,7 +16,7 @@
 
 .seasonal-copy { min-width: 0; padding: clamp(1.5rem, 3.5vw, 3rem); }
 .seasonal-label {
-  color: #74391e;
+  color: #1f6b45;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -25,7 +25,7 @@
 }
 
 h2 {
-  color: #4b281b;
+  color: #352821;
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, 3.5rem);
   line-height: 1.08;
@@ -35,14 +35,14 @@ h2 {
 
 .seasonal-description { margin: 1rem 0; max-width: 52ch; }
 .seasonal-price { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; }
-.seasonal-price strong { color: #4b281b; font-size: 1.5rem; }
+.seasonal-price strong { color: #352821; font-size: 1.5rem; }
 .seasonal-price span { color: #59444d; }
 .seasonal-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.4rem 0 1rem; }
 .seasonal-order {
-  background: #ff7900;
-  border: 1px solid #b94f00;
+  background: #1f6b45;
+  border: 1px solid #1f6b45;
   border-radius: var(--radius-pill);
-  color: #351706;
+  color: #fff;
   display: inline-flex;
   font-weight: 800;
   justify-content: center;
@@ -51,13 +51,9 @@ h2 {
   text-decoration: none;
   z-index: 2;
 }
-.seasonal-order:hover { background: #ff962f; }
-.seasonal-detail { color: #4b281b; font-weight: 700; text-underline-offset: 0.25em; }
-/* Stretch the product link, keeping the WhatsApp action above it. */
-.seasonal-detail::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.seasonal-detail:focus-visible { outline: none; }
-.seasonal-detail:focus-visible::after { border: 3px solid #74391e; border-radius: var(--radius-lg); }
-.seasonal-order:focus-visible { outline: 3px solid #74391e; outline-offset: 4px; }
+.seasonal-order:hover { background: #174f33; }
+.seasonal-detail { color: #1f6b45; font-weight: 700; text-underline-offset: 0.25em; }
+.seasonal-detail:focus-visible, .seasonal-order:focus-visible { outline: 3px solid #1f6b45; outline-offset: 4px; }
 small { color: #59444d; display: block; }
 .seasonal-photo {
   align-self: center;
